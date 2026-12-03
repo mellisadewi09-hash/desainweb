@@ -1,0 +1,66 @@
+/* Halaman admin pesanan */
+.adm-login { max-width: 460px; }
+.adm-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 14px 0 18px; }
+.adm-bar .tabs { margin: 0; }
+.adm-bar__actions { display: flex; gap: 10px; }
+.adm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+.adm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; border-left-width: 6px; }
+.adm-card--s0 { border-left-color: #b3261e; }
+.adm-card--s1 { border-left-color: #d9962b; }
+.adm-card--s2 { border-left-color: #3f8a4f; }
+.adm-card--s3 { border-left-color: #8d7b6a; opacity: .85; }
+.adm-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.adm-card__code { font-family: var(--font-display); font-size: 1.25rem; }
+.adm-card__head small { margin-left: auto; color: var(--muted); }
+.adm-badge { font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--espresso); }
+.adm-card__meta { display: grid; gap: 4px; font-size: .9375rem; }
+.adm-card__meta p { margin: 0; }
+.adm-card__meta b { display: inline-block; min-width: 82px; color: var(--muted); font-weight: 600; }
+.adm-card__meta a { color: var(--espresso); font-weight: 600; }
+.adm-stages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.adm-stage { min-height: 42px; padding: 0 10px; font-size: .875rem; }
+.adm-stage[aria-pressed="true"] { background: var(--espresso); border-color: var(--espresso); color: #fff; }
+.adm-del { justify-self: start; background: none; border: 0; padding: 4px 0; color: var(--danger); font: 600 .875rem var(--font-body); cursor: pointer; text-decoration: underline; }
+.adm-bar .tabs { background: none; padding: 0; box-shadow: none; }
+
+/* ringkasan bulan ini + keuangan */
+.adm-summary { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 14px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 8px; }
+.adm-summary span { color: var(--muted); font-size: .9375rem; }
+.adm-summary strong { color: var(--ink); font-size: 1.05rem; }
+.adm-fin { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.adm-fin__m { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font: 400 .875rem var(--font-body); color: var(--ink); cursor: pointer; }
+.adm-fin__m span { font-weight: 700; }
+.adm-fin__m small { color: var(--muted); }
+.adm-fin__m[aria-pressed="true"] { background: var(--espresso); border-color: var(--espresso); color: #fff; }
+.adm-fin__m[aria-pressed="true"] small { color: #e8dccd; }
+.adm-fin__detail { max-width: 640px; border-left-color: var(--accent); opacity: 1; }
+.adm-fin__form { display: grid; gap: 10px; }
+.adm-fin__form input, .adm-fin__form select, .adm-fin__year select { height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 400 1rem var(--font-body); color: var(--ink); width: 100%; }
+.adm-fin__year { max-width: 180px; }
+
+.adm-ship { display: grid; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); font-size: .9375rem; }
+.adm-ship p { margin: 0; }
+.adm-ship a { color: var(--espresso); font-weight: 600; }
+
+/* Tombol admin di topbar + rating bintang pesanan */
+.admin-btn { margin-left: auto; }
+.admin-btn + .cart-btn { margin-left: -6px; }
+@media (min-width: 960px) { .admin-btn { margin-left: 0; } .admin-btn + .cart-btn { margin-left: 0; } }
+
+.rate { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: var(--accent-soft); border: 1px solid var(--line); }
+.rate__title { font-family: var(--font-display); font-size: 1.2rem; }
+.rate__sub { font-size: .875rem; }
+.rate__stars { display: flex; gap: 6px; justify-content: center; }
+.rate__star { background: none; border: 0; padding: 2px; cursor: pointer; font-size: 2.2rem; line-height: 1; color: #cdb89f; transition: transform 120ms var(--ease), color 120ms var(--ease); }
+.rate__star:hover { transform: scale(1.15); }
+.rate__star.is-on { color: #e0a526; }
+.rate input { width: 100%; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: inherit; }
+.rate__done { text-align: center; font-weight: 600; color: var(--espresso); }
+.adm-rating { margin: 0; font-size: .9375rem; }
+.adm-rating b { display: inline-block; min-width: 82px; color: var(--muted); font-weight: 600; }
+.adm-rating .stars { color: #e0a526; letter-spacing: 2px; }
+
+/* Kolom pencarian nama / nomor HP di panel admin */
+.adm-search { margin: 0 0 16px; }
+.adm-search input { width: 100%; max-width: 460px; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 400 1rem var(--font-body); color: var(--ink); }
+.adm-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }

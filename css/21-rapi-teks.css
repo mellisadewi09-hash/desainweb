@@ -1,0 +1,51 @@
+/* Teks pengantar (lead) rapi & lebar penuh di Tentang Kami, Menu, dan Custom Kue; judul hitam tebal */
+.page[data-page="tentang"] .page-head .lead,
+.page[data-page="menu"] .page-head .lead,
+.page[data-page="cake-studio"] .page-head .lead {
+  max-width: none; width: 100%;
+  text-align: justify; text-align-last: left; text-justify: inter-word;
+  hyphens: none; overflow-wrap: break-word;
+  color: #000 !important; font-weight: 400;
+}
+.page[data-page="tentang"] h1, .page[data-page="tentang"] h2, .page[data-page="tentang"] h3,
+.page[data-page="tentang"] .page-title, .page[data-page="tentang"] .section-title,
+.page[data-page="tentang"] .eyebrow, .page[data-page="tentang"] .stat-box__num,
+.page[data-page="tentang"] .shop3d__list strong,
+.page[data-page="tentang"] .page-title .w {
+  color: #000 !important; -webkit-text-fill-color: #000 !important; font-weight: 700 !important;
+}
+.page[data-page="menu"] .page-title, .page[data-page="cake-studio"] .page-title { color: #000; font-weight: 700; }
+
+/* Di layar HP kolom sempit: rata kiri penuh supaya tidak ada celah lebar antar kata */
+@media (max-width: 600px) {
+  .page[data-page="tentang"] .page-head .lead,
+  .page[data-page="menu"] .page-head .lead,
+  .page[data-page="cake-studio"] .page-head .lead { text-align: left; }
+}
+
+/* ===== Footer: tombol WhatsApp berwarna putih ===== */
+.footer .btn--whatsapp, .footer .btn--whatsapp:hover { color: #fff !important; font-weight: 700; }
+.footer .btn--whatsapp svg { stroke: #fff; }
+
+/* ===== Status "Tutup sekarang" di beranda (di luar jam operasional) ===== */
+.page[data-page="beranda"] .banner .hero__open.is-closed { color: #8a7b6f !important; font-weight: 700; }
+.hero__open.is-closed::before { animation: none; }
+
+/* ===== Beranda: tombol & chip rapi sejajar (2 chip saja) ===== */
+@media (max-width: 600px) {
+  .page[data-page="beranda"] .hero__actions { display: grid; grid-template-columns: 1fr; width: 100%; max-width: 380px; gap: 12px; }
+  .page[data-page="beranda"] .hero__actions .btn { width: 100%; justify-content: center; text-align: center; }
+  .page[data-page="beranda"] .banner__chips { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 380px; gap: 10px; }
+  .page[data-page="beranda"] .banner__chips span { display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px 8px; font-size: .8125rem; line-height: 1.25; white-space: normal; }
+}
+
+/* ===== Tentang Kami: ukuran teks seragam, kartu statistik sejajar ===== */
+.page[data-page="tentang"] p:not(.eyebrow):not(.lead) { font-size: 1rem; line-height: 1.7; }
+.page[data-page="tentang"] .about-story__stats { align-items: stretch; }
+.page[data-page="tentang"] .stat-box { align-content: start; justify-items: start; text-align: left; min-height: 150px; gap: 8px; }
+.page[data-page="tentang"] .stat-box__num { font-size: 1.75rem; line-height: 1.15; }
+.page[data-page="tentang"] .stat-box__label { font-size: .9375rem; line-height: 1.5; }
+@media (min-width: 768px) {
+  .page[data-page="tentang"] .about-story__content p,
+  .page[data-page="tentang"] .shop3d__caption p { text-align: justify; text-align-last: left; hyphens: none; }
+}

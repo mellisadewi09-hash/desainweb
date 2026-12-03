@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.firebasedatabase.app https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="light" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuvella Caffe — Pesan dulu, ambil tanpa antre</title>
+  <meta name="description" content="Nuvella Caffe, Jl. Pahlawan No.15 Madiun. Pesan coffe dan dessert lebih dulu, reservasi meja, dan pantau status pesananmu." />
+  <!-- CSS: urutan file = urutan cascade, jangan diurutkan ulang -->
+  <link rel="preload" href="assets/fonts/lora.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="assets/fonts/lora-italic.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="assets/fonts/dmsans.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="assets/foto/menu/ice-cream-brownies.jpg" as="image" fetchpriority="high" />
+  <link rel="stylesheet" href="css/01-dasar.css?v=3" />
+  <link rel="stylesheet" href="css/02-responsif.css?v=3" />
+  <link rel="stylesheet" href="css/03-tema-3d.css?v=3" />
+  <link rel="stylesheet" href="css/04-menu-samping.css?v=3" />
+  <link rel="stylesheet" href="css/05-kedai-3d.css?v=3" />
+  <link rel="stylesheet" href="css/06-beranda-hero.css?v=3" />
+  <link rel="stylesheet" href="css/07-kedai-realistis.css?v=3" />
+  <link rel="stylesheet" href="css/08-revisi-hero.css?v=3" />
+  <link rel="stylesheet" href="css/09-intro-maskot.css?v=3" />
+  <link rel="stylesheet" href="css/10-cake-studio.css?v=3" />
+  <link rel="stylesheet" href="css/11-kelas-kreasi.css?v=3" />
+  <link rel="stylesheet" href="css/12-cake-foto-summary.css?v=3" />
+  <link rel="stylesheet" href="css/13-beranda-tema.css?v=3" />
+  <link rel="stylesheet" href="css/14-tema-coklat.css?v=3" />
+  <link rel="stylesheet" href="css/15-admin.css?v=3" />
+  <link rel="stylesheet" href="css/16-member.css?v=3" />
+  <link rel="stylesheet" href="css/17-performa.css?v=3" />
+  <link rel="stylesheet" href="css/18-foto-kedai.css?v=3" />
+  <link rel="stylesheet" href="css/19-akun.css?v=3" />
+  <link rel="stylesheet" href="css/20-spin-member.css?v=3" />
+  <link rel="stylesheet" href="css/21-rapi-teks.css?v=3" />
+  <link rel="stylesheet" href="css/22-revisi.css?v=3" />
+  <script src="js/guard.js?v=3"></script>
+</head>
+<body>
+  <!-- Latar 3D: blob + biji kopi melayang (diisi js/effects/background.js) -->
+  <div class="bg-scene" id="bgScene" aria-hidden="true"></div>
+  <!-- Tirai transisi antar halaman -->
+  <div class="wipe" id="wipe" aria-hidden="true"><span>Nuvella <small>CAFFE</small></span></div>
+  <!-- ========== NAVIGASI ATAS ========== -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#/beranda" class="brand" aria-label="Nuvella Caffe, ke beranda">
+        <svg class="brand__mascot" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M13 5c-2 3 2 4 0 7M20 4c-2 3 2 4 0 8M27 5c-2 3 2 4 0 7" fill="none" stroke="#f0c987" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><path d="M7 16h22v7a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z" fill="#fbefd8"/><path d="M29 18h2.5a3.5 3.5 0 0 1 0 7H29" fill="none" stroke="#fbefd8" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="18" cy="17" rx="10" ry="2.2" fill="#6b3a22"/><circle cx="13.5" cy="24" r="1.5" fill="#3d2a1f"/><circle cx="22.5" cy="24" r="1.5" fill="#3d2a1f"/><path d="M15.5 27.5c1.4 1.6 3.6 1.6 5 0" fill="none" stroke="#3d2a1f" stroke-width="1.6" stroke-linecap="round"/><circle cx="11" cy="27" r="1.7" fill="#e8a38c" opacity=".7"/><circle cx="25" cy="27" r="1.7" fill="#e8a38c" opacity=".7"/></svg>
+        <span class="brand__name">Nuvella</span><span class="brand__suffix">Caffe</span>
+      </a>
+
+      <nav class="topnav" aria-label="Navigasi utama">
+        <a href="#/beranda" data-nav="beranda">Beranda</a>
+        <a href="#/tentang" data-nav="tentang">Tentang Kami</a>
+        <a href="#/menu" data-nav="menu">Menu</a>
+        <a href="#/cake-studio" data-nav="cake-studio">Cake Studio</a>
+        <a href="#/member" data-nav="member">Member</a>
+        <a href="#/reservasi" data-nav="reservasi">Reservasi</a>
+        <a href="#/faq" data-nav="faq">FAQ</a>
+      </nav>
+
+      <a class="cart-btn admin-btn" href="#/akun" id="akunOpen" aria-label="Masuk atau daftar akun">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/></svg>
+        <span class="cart-btn__label">Akun</span>
+      </a>
+      <a class="cart-btn" href="#/keranjang" id="cartOpen" aria-label="Buka keranjang">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-btn__label">Keranjang</span>
+        <span class="cart-btn__count" id="cartCount" hidden>0</span>
+      </a>
+      <div class="more" id="more">
+        <button type="button" class="cart-btn more-btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <nav class="more__menu" id="moreMenu" aria-label="Menu utama" hidden>
+          <a href="#/beranda" data-nav="beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Beranda</a>
+          <a href="#/tentang" data-nav="tentang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Tentang Kami</a>
+          <a href="#/menu" data-nav="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg>Menu</a>
+          <a href="#/cake-studio" data-nav="cake-studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-6H5z"/><path d="M8 14v-3h8v3"/><path d="M12 8V5"/></svg>Cake Studio</a>
+          <a href="#/member" data-nav="member"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Member</a>
+          <a href="#/reservasi" data-nav="reservasi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reservasi</a>
+          <a href="#/faq" data-nav="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg>FAQ</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <main id="main">
+    <!-- ========== BERANDA ========== -->
+    <script src="halaman/beranda.js"></script>
+
+    <!-- ========== TENTANG KAMI ========== -->
+    <script src="halaman/tentang.js"></script>
+
+    <!-- ========== MENU ========== -->
+    <script src="halaman/menu.js"></script>
+
+    <!-- ========== CAKE STUDIO ========== -->
+    <script src="halaman/cake-studio.js"></script>
+
+    <!-- ========== KERANJANG (+ STATUS PESANAN) ========== -->
+    <script src="halaman/keranjang.js"></script>
+
+    <!-- ========== RESERVASI ========== -->
+    <script src="halaman/reservasi.js"></script>
+
+    <!-- ========== MEMBER DIGITAL ========== -->
+    <script src="halaman/member.js"></script>
+
+    <!-- ========== AKUN (pelanggan & admin) ========== -->
+    <script src="halaman/akun.js"></script>
+
+    <!-- ========== ADMIN (hanya akun admin, buka lewat halaman Akun) ========== -->
+    <script src="halaman/admin.js"></script>
+
+    <!-- ========== FAQ ========== -->
+    <script src="halaman/faq.js"></script>
+  </main>
+
+  <!-- ========== FOOTER (LOKASI & JAM OPERASIONAL) ========== -->
+  <footer class="footer" id="lokasi" aria-labelledby="h-lokasi">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#/beranda" class="brand"><span class="brand__name">Nuvella</span><span class="brand__suffix">Caffe</span></a>
+        <p>Kopi spesial dan dessert dengan harga terjangkau. Diminati oleh semua kalangan, terutama Gen Z.</p>
+        <div class="footer__more">
+          <p>Diseduh dari biji kopi lokal lereng Wilis dan Ijen, ditemani cheesecake, mille crepe, dan pastry buatan sendiri.</p>
+          <nav class="footer__links" aria-label="Tautan cepat"><a href="#/menu">Menu</a><a href="#/reservasi">Reservasi</a><a href="#/tentang">Tentang Kami</a><a href="#/faq">FAQ</a><a href="#/cake-studio">Cake Studio</a><a href="#/member">Member</a></nav>
+        </div>
+      </div>
+
+      <div class="location__address">
+        <h2 id="h-lokasi" class="section-title">Lokasi Kami</h2>
+        <p class="address">Jl. Pahlawan No.15<br />Madiun, Jawa Timur</p>
+        <div class="footer__actions">
+          <a class="btn btn--primary" href="https://maps.app.goo.gl/GNSXw5ZwTUwLgeHZ6?g_st=aw" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Buka di Google Maps
+          </a>
+          <a class="btn btn--whatsapp" href="https://wa.me/6285792304941" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+            0857-9230-4941
+          </a>
+          <a class="btn btn--secondary" href="https://www.instagram.com/nuvella_coffe?psln=aDMzMnN2ZzUzOTdp" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram Nuvella Caffe" style="color:#ffffff;font-weight:700;">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6"/></svg>
+            Instagram @nuvella_coffe
+          </a>
+        </div>
+      </div>
+
+      <div class="location__hours">
+        <h2 class="section-title">Jam operasional</h2>
+        <table class="hours" id="hoursTable">
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="container footer__copy">© 2025 Nuvella Caffe, Madiun</p>
+  </footer>
+
+  <!-- ========== NAVIGASI BAWAH (HP) ========== -->
+  <a class="cartfloat" id="cartFloat" href="#/keranjang" hidden>
+    <span class="cartfloat__n" id="cartFloatN">0 item</span>
+    <span class="cartfloat__t" id="cartFloatT">Rp0</span>
+    <span class="cartfloat__go">Lihat keranjang &rsaquo;</span>
+  </a>
+
+  <nav class="bottomnav" aria-label="Navigasi cepat">
+    <a href="#/beranda" data-nav="beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Beranda</a>
+    <a href="#/tentang" data-nav="tentang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Tentang</a>
+    <a href="#/menu" data-nav="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12v5a6 6 0 0 1-12 0z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M11 3v2M14 3v2"/></svg>Menu</a>
+    <a href="#/cake-studio" data-nav="cake-studio" aria-label="Cake Studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16v-7H4z"/><path d="M4 16.5c2 1.4 3 1.4 4 0s3-1.4 4 0 3 1.4 4 0 2-1.4 4 0"/><path d="M12 13V9.5"/><path d="M12 5.5c.9 1 .9 2 0 2.8-.9-.8-.9-1.8 0-2.8z"/></svg>Cake</a>
+    <a href="#/member" data-nav="member"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Member</a>
+    <a href="#/reservasi" data-nav="reservasi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Reservasi</a>
+    <a href="#/faq" data-nav="faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg>FAQ</a>
+  </nav>
+
+  <!-- ========== ORDER SUMMARY CAKE STUDIO ========== -->
+  <div class="ckmodal" id="ckModal" role="dialog" aria-modal="true" aria-labelledby="ckModalTitle" hidden>
+    <div class="ckmodal__box">
+      <button type="button" class="ckmodal__close" id="ckModalClose" aria-label="Tutup">×</button>
+      <ol class="ckflow" id="ckFlow" aria-label="Alur pemesanan custom cake">
+        <li><span>1</span>Cake Studio</li>
+        <li><span>2</span>Order Summary</li>
+        <li><span>3</span>WhatsApp</li>
+        <li><span>4</span>Konfirmasi Admin</li>
+      </ol>
+
+      <div id="mdForm">
+        <h2 id="ckModalTitle" class="ckmodal__title">Order Summary</h2>
+        <div class="ckmodal__grid">
+          <div class="ckmodal__pic">
+            <img id="mdDesign" alt="Gambar desain kue yang akan dikirim ke admin" />
+            <p class="field__hint">Gambar desain ini yang dikirim ke admin.</p>
+          </div>
+
+          <div class="ckmodal__form">
+            <div class="field">
+              <label for="mdName">Nama pemesan</label>
+              <input id="mdName" type="text" autocomplete="name" placeholder="Nama kamu" />
+            </div>
+            <div class="field">
+              <label for="mdTheme">Tema kue <span class="optional">(opsional)</span></label>
+              <input id="mdTheme" type="text" maxlength="60" placeholder="Contoh: Ulang tahun, tema pastel" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="mdText">Tulisan pada kue <span class="optional">(opsional)</span></label>
+              <input id="mdText" type="text" maxlength="20" placeholder="Contoh: Happy Birthday Rani" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="mdDate">Tanggal pengambilan</label>
+              <input id="mdDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="mdRef">Upload foto referensi <span class="optional">(opsional)</span></label>
+              <input id="mdRef" type="file" accept="image/*" />
+              <div class="ckref" id="mdRefBox" hidden>
+                <img id="mdRefImg" alt="Foto referensi yang kamu pilih" />
+                <button type="button" class="btn btn--secondary" id="mdRefClear">Hapus foto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="summary__items ckmodal__items" id="mdItems"></ul>
+        <div class="summary__total"><span>Estimasi total</span><strong id="mdTotal">Rp0</strong></div>
+        <p class="field__error" id="mdError" role="alert" hidden></p>
+
+        <div class="ckmodal__actions">
+          <button type="button" class="btn btn--primary btn--block" id="mdSend">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>
+            <span class="btn__label">Kirim ke WhatsApp Admin</span>
+          </button>
+          <button type="button" class="btn btn--secondary btn--block" id="mdShare" hidden>Bagikan gambar + pesan (HP)</button>
+          <button type="button" class="btn btn--secondary btn--block" id="mdSave">Simpan gambar desain</button>
+          <button type="button" class="btn btn--secondary btn--block" id="mdBack">← Ubah desain</button>
+        </div>
+        <p class="summary__note">Setelah terkirim, admin mengonfirmasi ketersediaan dan harga akhir lewat WhatsApp. Gambar desain tersimpan otomatis, tinggal dilampirkan di chat.</p>
+      </div>
+
+      <div id="mdDone" class="ckdone" hidden>
+        <h2 class="ckmodal__title">Pesanan dikirim ke WhatsApp</h2>
+        <p>Chat ke admin (0857-9230-4941) sudah terbuka dengan ringkasan pesananmu.</p>
+        <ol class="ckdone__steps">
+          <li><strong>Lampirkan gambar desain</strong> (sudah tersimpan di galeri atau folder unduhan) beserta foto referensi bila ada, lalu kirim.</li>
+          <li><strong>Tunggu konfirmasi admin</strong> soal ketersediaan, jadwal, dan harga akhir.</li>
+        </ol>
+        <div class="ckmodal__actions">
+          <a class="btn btn--whatsapp btn--block" id="mdReopen" href="#" target="_blank" rel="noopener noreferrer">Buka WhatsApp lagi</a>
+          <button type="button" class="btn btn--primary btn--block" id="mdFinish">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NOTIFIKASI ========== -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- JS: urutan file penting (runtime dulu, boot terakhir) -->
+  <script src="js/data/foto-menu.js?v=3"></script>
+  <script src="js/core/runtime.js?v=3"></script>
+  <script src="js/utils/color.js?v=3"></script>
+  <script src="js/utils/dom.js?v=3"></script>
+  <script src="js/utils/env.js?v=3"></script>
+  <script src="js/utils/format.js?v=3"></script>
+  <script src="js/utils/icons.js?v=3"></script>
+  <script src="js/utils/storage.js?v=3"></script>
+  <script src="js/config/constants.js?v=3"></script>
+  <script src="js/core/audio.js?v=3"></script>
+  <script src="js/core/events.js?v=3"></script>
+  <script src="js/core/router.js?v=3"></script>
+  <script src="js/core/toast.js?v=3"></script>
+  <script src="js/data/cake-options.js?v=3"></script>
+  <script src="js/data/faq.js?v=3"></script>
+  <script src="js/data/hours.js?v=3"></script>
+  <script src="js/data/menu.js?v=3"></script>
+  <script src="js/state/accounts.js?v=3"></script>
+  <script src="js/state/cake.js?v=3"></script>
+  <script src="js/state/db.js?v=3"></script>
+  <script src="js/state/cart.js?v=3"></script>
+  <script src="js/state/finance.js?v=3"></script>
+  <script src="js/state/members.js?v=3"></script>
+  <script src="js/state/orders.js?v=3"></script>
+  <script src="js/state/store.js?v=3"></script>
+  <script src="js/state/demo.js?v=3"></script>
+  <script src="js/effects/background.js?v=3"></script>
+  <script src="js/effects/cafe-3d.js?v=3"></script>
+  <script src="js/effects/image-fx.js?v=3"></script>
+  <script src="js/effects/kelas-anim.js?v=3"></script>
+  <script src="js/effects/pointer.js?v=3"></script>
+  <script src="js/effects/reveal.js?v=3"></script>
+  <script src="js/effects/treats.js?v=3"></script>
+  <script src="js/features/account.js?v=3"></script>
+  <script src="js/features/admin.js?v=3"></script>
+  <script src="js/features/cake-studio/order.js?v=3"></script>
+  <script src="js/features/cake-studio/pricing.js?v=3"></script>
+  <script src="js/features/cake-studio/studio.js?v=3"></script>
+  <script src="js/features/cake-studio/svg.js?v=3"></script>
+  <script src="js/features/cart.js?v=3"></script>
+  <script src="js/features/checkout.js?v=3"></script>
+  <script src="js/features/faq.js?v=3"></script>
+  <script src="js/features/more-nav.js?v=3"></script>
+  <script src="js/features/hours.js?v=3"></script>
+  <script src="js/features/mascot.js?v=3"></script>
+  <script src="js/features/member.js?v=3"></script>
+  <script src="js/features/menu.js?v=3"></script>
+  <script src="js/features/order-status.js?v=3"></script>
+  <script src="js/features/reservation.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/boot.js?v=3"></script>
+</body>
+</html>

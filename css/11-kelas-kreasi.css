@@ -1,0 +1,18 @@
+/* ===== Kelas Kreasi Kue (beranda) ===== */
+.class-wrap { padding-bottom: 0; }
+.page[data-page="beranda"] { padding-bottom: 40px; }
+.class-card { display: grid; gap: 24px; align-items: center; padding: 28px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(42, 33, 28, 0.07); overflow: hidden; }
+.class-card__body { display: grid; gap: 14px; justify-items: start; }
+.class-card__anim { position: relative; min-height: 200px; border-radius: 18px; background: radial-gradient(circle at 50% 40%, #fff, #f7ece0); overflow: hidden; display: grid; place-items: center; }
+.class-card__anim img, .class-card__anim video { width: 100%; height: 100%; object-fit: cover; }
+.ca { position: absolute; font-size: 2.4rem; animation: caFloat 4s ease-in-out infinite; }
+.ca--1 { left: 42%; top: 38%; font-size: 4rem; animation-name: caBounce; }
+.ca--2 { left: 12%; top: 18%; animation-delay: -0.6s; }
+.ca--3 { right: 12%; top: 20%; animation-delay: -1.2s; }
+.ca--4 { left: 16%; bottom: 14%; animation-delay: -1.8s; }
+.ca--5 { right: 20%; bottom: 18%; animation-delay: -2.4s; }
+.ca--6 { left: 50%; bottom: 8%; animation-delay: -3s; }
+@keyframes caFloat { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
+@keyframes caBounce { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.12) rotate(4deg); } }
+@media (min-width: 860px) { .class-card { grid-template-columns: 1fr 1fr; padding: 36px; gap: 40px; } .class-card__anim { min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px) { .ca { animation: none; } }

@@ -1,0 +1,109 @@
+/* Kartu member digital + tambahan panel admin (member, hadiah, rating) */
+.bottomnav { grid-template-columns: repeat(7, 1fr); }
+.bottomnav a { font-size: 0.58rem; }
+
+.mbr { display: grid; gap: 28px; align-items: start; }
+.mbr__info { display: grid; gap: 16px; }
+.mbr__forms { display: grid; gap: 18px; }
+.mbr__forms .summary { gap: 16px; }
+.mbr-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: mbr; }
+.mbr-steps li { counter-increment: mbr; display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; row-gap: 2px; }
+.mbr-steps li::before { content: counter(mbr); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; }
+.mbr-steps b { align-self: center; }
+.mbr-steps span, .mbr-text { color: var(--muted); font-size: 0.9375rem; }
+.mbr-text b { color: var(--ink); }
+
+/* kartu */
+.mcard { position: relative; overflow: hidden; border-radius: 22px; padding: 22px; color: #fdf3e3; background: linear-gradient(135deg, #3d2a1f, #6b4430 60%, #8a5a3c); box-shadow: 0 16px 34px rgba(42, 28, 20, 0.28); display: grid; gap: 10px; }
+.mcard__top { display: flex; justify-content: space-between; align-items: center; }
+.mcard__brand { font: italic 600 1.35rem var(--font-brand); }
+.mcard__brand small { font: 600 0.7rem var(--font-brand-sub); letter-spacing: 0.3em; margin-left: 4px; color: #f1dab2; }
+.mcard__tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(253, 243, 227, 0.55); }
+.mcard__name { font: 600 1.5rem var(--font-display); margin-top: 6px; overflow-wrap: anywhere; }
+.mcard__phone { font-size: 0.875rem; opacity: 0.8; letter-spacing: 0.08em; }
+.mstamps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.mstamp { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 0.95rem; font-weight: 600; border: 2px dashed rgba(253, 243, 227, 0.5); color: rgba(253, 243, 227, 0.75); }
+.mstamp.is-on { border: 2px solid #f1dab2; background: #f1dab2; color: #3d2a1f; font-size: 1.15rem; animation: pop 320ms var(--ease) both; }
+.mstamp.is-last { border-color: #f1dab2; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.mcard__count { text-align: right; font-size: 0.875rem; opacity: 0.9; }
+.mcard__count b { font: 600 1.4rem var(--font-display); }
+.mcard.is-pending .mstamps { opacity: 0.45; }
+.mcard__lock { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; text-align: center; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(0, 0, 0, 0.38); }
+
+.mbr-redeem { display: grid; gap: 10px; padding: 16px; border-radius: 14px; background: var(--accent-soft); border: 1px dashed var(--accent); text-align: center; }
+.mbr-redeem__label { font-weight: 700; color: var(--accent); }
+.mbr-redeem__title { font: 600 1.2rem var(--font-display); }
+.mbr-redeem__code { font: 700 1.9rem/1.2 var(--font-body); letter-spacing: 0.12em; padding: 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); user-select: all; }
+.mbr-forget { background: none; border: 0; padding: 4px 0; color: var(--muted); font: 600 0.8125rem var(--font-body); cursor: pointer; text-decoration: underline; justify-self: center; }
+@media (min-width: 960px) {
+  .mbr { grid-template-columns: 1fr 380px; gap: 64px; }
+  #mbrCard { grid-template-columns: 1fr 380px; }
+  .bottomnav { grid-template-columns: repeat(7, 1fr); }
+}
+
+/* admin: tab, member, hadiah, rating */
+.adm-bar--top .tabs { position: static; }
+.adm-bar--top { margin-top: 6px; }
+.adm-mbtn { min-height: 42px; padding: 0 10px; font-size: 0.875rem; }
+.adm-mbtn--wide { grid-column: 1 / -1; }
+.adm-meter { height: 8px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--line); overflow: hidden; }
+.adm-meter span { display: block; height: 100%; background: var(--accent); }
+.adm-link { background: none; border: 0; padding: 0; color: var(--espresso); font: 700 0.9375rem var(--font-body); text-decoration: underline; cursor: pointer; }
+.adm-hist summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); font-weight: 600; }
+.adm-hist ul { margin-top: 8px; font-size: 0.8125rem; }
+.adm-reward { max-width: 640px; }
+.adm-reward__group { gap: 10px; }
+.adm-reward input[type="number"], .adm-reward__group input { height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 400 1rem var(--font-body); color: var(--ink); width: 100%; }
+.adm-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-ratesum { display: grid; gap: 4px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 8px; }
+.adm-ratesum__avg { font: 600 2rem var(--font-display); }
+.adm-ratesum .stars { color: #e0a526; }
+.adm-ratesum small { color: var(--muted); }
+
+/* teks kartu tetap terang: tema coklat mewarnai semua <p> halaman dengan spesifisitas tinggi */
+.page:not([data-page="beranda"]):not([data-page="tentang"]) .mcard p:not(.field__error):not(.eyebrow) { color: #fdf3e3; }
+.page:not([data-page="beranda"]):not([data-page="tentang"]) .mbr-redeem p.mbr-redeem__label:not(.field__error):not(.eyebrow) { color: var(--accent); }
+.mcard__brand small { color: #f1dab2; }
+
+/* level member */
+.mcard--gold { background: linear-gradient(135deg, #5a4210, #a47a1c 60%, #d4a93a); }
+.mcard--platinum { background: linear-gradient(135deg, #1f2733, #3d4b5f 60%, #6f8199); }
+.mbr-tier { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); border: 1px solid var(--line); }
+.mbr-tier span { font-size: 0.9375rem; color: var(--muted); }
+.mbr-bunga { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--accent); }
+.mbr-bunga strong { font: 600 1.4rem var(--font-display); }
+.mbr-bunga small { color: var(--muted); }
+.adm-badge--s3 { background: #e6dcd4; }
+.mbr-bunga select, .mbr-bunga input { height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 400 1rem var(--font-body); color: var(--ink); width: 100%; margin-top: 6px; }
+
+/* pengantaran online */
+.ship { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); margin-bottom: 18px; }
+.ship__title { margin: 0; font: 600 1.1rem var(--font-display); }
+.ship__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ship__steps li { display: grid; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
+.ship__steps li.is-done { border-left-color: #3f8a4f; color: var(--ink); }
+.ship__steps li.is-current { border-left-color: var(--accent); color: var(--ink); }
+.ship__steps span { font-size: .875rem; color: var(--muted); }
+#deliveryBox textarea, #deliveryBox select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 400 1rem var(--font-body); color: var(--ink); }
+
+/* kartu member kecil, stempel kotak bernomor */
+.mcard { padding: 16px; gap: 6px; max-width: 360px; border-radius: 18px; }
+.mcard__name { font-size: 1.2rem; margin-top: 2px; }
+.mstamps { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+.mstamp { aspect-ratio: auto; height: 32px; border-radius: 6px; font-size: 0.8rem; border-width: 1px; }
+.mstamp.is-on { font-size: 0.8rem; }
+.mcard__count b { font-size: 1.1rem; }
+
+/* kartu lebih kecil lagi */
+.mcard { max-width: 290px; padding: 12px 14px; }
+.mcard__brand { font-size: 1.1rem; }
+.mcard__name { font-size: 1.05rem; }
+.mcard__phone { font-size: 0.75rem; }
+.mstamps { gap: 4px; }
+.mstamp { height: 26px; font-size: 0.7rem; border-radius: 5px; }
+.mstamp.is-on { font-size: 0.7rem; }
+.mcard__tag { font-size: 0.6rem; padding: 2px 8px; }
+
+/* ---------- Revisi: form "Daftar kartu member" dan "Sudah punya kartu?" tidak saling menumpuk saat di-scroll ---------- */
+.mbr__forms .summary { position: static; }

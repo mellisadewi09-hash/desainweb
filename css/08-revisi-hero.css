@@ -1,0 +1,53 @@
+/* =========================================================
+   REVISI: hero beranda lebih besar + animasi, kedai lebih besar
+   ========================================================= */
+.container.hero { max-width: 1360px; }
+.hero__stage::before {
+  content: ""; position: absolute; inset: -7%; z-index: -1; border-radius: 50%; opacity: 0.75; filter: blur(48px);
+  background: conic-gradient(from 0deg, #ead9c0, #f4cfa0, #e2c29b, #e2c29b, #ffe2b0, #ead9c0);
+  animation: heroGlow 16s linear infinite;
+}
+@keyframes heroGlow { to { transform: rotate(360deg) scale(1.05); } }
+.hero__media { aspect-ratio: 5 / 4; border-radius: 28px; box-shadow: 0 40px 80px rgba(42, 33, 28, 0.32); animation: heroReveal 1.1s var(--ease) both; }
+@keyframes heroReveal { from { clip-path: inset(0 0 100% 0 round 28px); transform: scale(0.94); } to { clip-path: inset(0 0 0 0 round 28px); transform: scale(1); } }
+.hero__media img { transform-origin: 60% 55%; animation: heroZoom 14s ease-in-out infinite alternate; }
+@keyframes heroZoom { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, -2%); } }
+.hero__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  transform: translateX(-120%); animation: heroShine 6s ease-in-out 1.2s infinite;
+}
+@keyframes heroShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.chip--1 { animation-duration: 3.6s; } .chip--2 { animation-duration: 4.4s; } .chip--3 { animation-duration: 3.9s; }
+.treat { font-size: 3.4rem; }
+.t2 { font-size: 3.8rem; } .t4, .t5 { font-size: 2.6rem; }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 0.72fr 1.28fr; gap: 40px; padding-top: 56px; padding-bottom: 104px; }
+  .hero__media { aspect-ratio: 5 / 4.2; }
+}
+@media (max-width: 959px) { .hero__media { aspect-ratio: 1 / 1; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 99999px) {
+  .hero__stage::before, .hero__media, .hero__media img, .hero__media::after { animation: none; }
+  .hero__media::after { display: none; }
+}
+
+/* Tentang Kami: kedai tampil penuh & lebih besar */
+.container.shop3d-wrap { max-width: 1360px; grid-template-columns: 1fr; gap: 40px; }
+.shop3d { height: 460px; }
+.cafe__look { scale: 1.05; }
+@media (min-width: 760px) { .shop3d { height: 560px; } .cafe__look { scale: 1.3; } }
+@media (min-width: 1100px) { .shop3d { height: 660px; } .cafe__look { scale: 1.55; } }
+@media (max-width: 520px) { .shop3d { height: 400px; } .cafe__look { scale: 0.62; } }
+@media (min-width: 960px) {
+  .container.shop3d-wrap { grid-template-columns: 1fr; }
+  .shop3d__caption { grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
+  .shop3d__caption .eyebrow, .shop3d__caption .section-title { grid-column: 1; }
+  .shop3d__caption > p:not(.eyebrow) { grid-column: 1; }
+  .shop3d__caption .shop3d__list { grid-column: 2; grid-row: 1 / span 4; }
+  .shop3d__caption .btn { grid-column: 1; }
+}
+.container.hero { max-width: 1240px; }
+.hero__stage::before { opacity: 0.55; }
+@media (min-width: 960px) { .hero__media { aspect-ratio: 5 / 4; } }
+
+/* Maskot Nuvella, intro, bunga berjatuhan */

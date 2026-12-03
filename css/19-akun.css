@@ -1,0 +1,29 @@
+/* ===== Halaman Akun ===== */
+.akun-auth { max-width: 520px; }
+.akun-choose { display: grid; gap: 18px; text-align: center; }
+.akun-choose__btns { display: grid; gap: 12px; }
+.akun-link { background: none; border: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; padding: 4px; justify-self: center; }
+.akun-dash { display: grid; gap: 32px; }
+.akun-grid { display: grid; gap: 20px; }
+@media (min-width: 860px) { .akun-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; } }
+.akun-profile { gap: 14px; }
+.akun-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.akun-stats div { display: grid; gap: 2px; padding: 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--accent-soft); text-align: center; }
+.akun-stats b { font-family: var(--font-display); font-size: 1.2rem; color: var(--espresso); overflow-wrap: anywhere; }
+.akun-stats small { color: var(--muted); font-size: 0.75rem; }
+.akun-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.akun-sec { display: grid; gap: 14px; }
+.akun-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 0.72rem; color: var(--muted); text-align: center; }
+.akun-steps li { display: grid; gap: 6px; justify-items: center; }
+.akun-steps li span { width: 100%; height: 6px; border-radius: 999px; background: var(--line); }
+.akun-steps li.is-on span { background: var(--accent); }
+.akun-steps li.is-now { color: var(--ink); font-weight: 600; }
+.akun-member { display: grid; gap: 8px; padding: 16px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, #6f4a33, #3d2a1f); }
+.akun-member--gold { background: linear-gradient(135deg, #c9a24a, #7a5a1d); }
+.akun-member--platinum { background: linear-gradient(135deg, #8d98a6, #3c4552); }
+.akun-member__top { display: flex; justify-content: space-between; font-family: var(--font-brand); }
+.akun-member__top small { letter-spacing: 0.25em; font-size: 0.65rem; }
+.akun-member__name { margin: 0; font-weight: 600; }
+.akun-member__pts { margin: 0; }
+.akun-member .adm-meter { background: rgba(255, 255, 255, 0.25); }
+.akun-pre { white-space: pre-wrap; font: inherit; font-size: 0.85rem; margin: 8px 0 0; color: var(--muted); }

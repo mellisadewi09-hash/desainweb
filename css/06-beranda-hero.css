@@ -1,0 +1,12 @@
+/* =========================================================
+   BERANDA: gambar hero diperbesar (animasi tetap sama)
+   ========================================================= */
+.hero__media { aspect-ratio: 1 / 1; }
+.fx--big.fx--steam i { width: 26px; height: 110px; filter: blur(9px); }
+@media (min-width: 960px) {
+  .hero { grid-template-columns: 0.8fr 1.2fr; gap: 48px; padding-top: 72px; padding-bottom: 112px; }
+  .hero__media { aspect-ratio: 1 / 1; }
+}
+@media (max-width: 959px) { .hero__media { aspect-ratio: 1 / 1; } }
+
+/* Tur kedai realistis (pintu, interior, meja, lampu) */
